@@ -1,0 +1,9 @@
+services:
+  gomodel:
+    image: 
+enterpilot/gomodel
+:
+0
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
