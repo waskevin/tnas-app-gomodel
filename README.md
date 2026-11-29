@@ -4,11 +4,12 @@ TOS 应用仓库说明：GoModel 的容器化部署与应用中心打包准备�
 
 ## 应用简介
 
-GoModel 是一个可在自有 NAS 上运行的容器应用。
+GoModel 是一个兼容 OpenAI API 的本地 AI 网关，提供管理面板、模型路由和实时日志。
 
 - 上游项目：https://gomodel.enterpilot.io/
 - Docker 镜像：enterpilot/gomodel:0
 - 项目仓库：https://github.com/waskevin/tnas-app-gomodel
+- 官方运行说明：https://github.com/ENTERPILOT/GoModel/blob/main/docs/getting-started/quickstart.mdx
 
 ## 双架构支持
 
@@ -22,14 +23,15 @@ GoModel 是一个可在自有 NAS 上运行的容器应用。
 ## Docker 运行示例
 
 ```bash
-docker run -d --name gomodel --restart unless-stopped -e TZ=Asia/Shanghai enterpilot/gomodel:0
+docker compose up -d
 ```
 
-如应用提供 Web UI，请根据上游文档和镜像暴露端口配置 TOS 应用端口映射；不要直接复用系统保留端口。数据目录应映射到 NAS 应用数据目录，以便升级和备份。
+TOS 将容器 HTTP 8080 映射为 10193；Web 管理面板和 OpenAI 兼容 API 共用该端口。`/app/data` 使用 `gomodel_data` 持久化卷，保存 SQLite 数据、网关配置和运行状态。
 
 ## 配置与数据
 
-- 配置项以官方镜像文档为准。
+- HTTP 端口：8080（TOS 映射 10193）。
+- 数据目录：`/app/data`。
 - 不在仓库、镜像或 compose 文件中写入密码、令牌和私钥。
 - 数据卷使用持久化目录，卸载时按用户选择保留或删除。
 
@@ -52,3 +54,4 @@ docker run -d --name gomodel --restart unless-stopped -e TZ=Asia/Shanghai enterp
 - README.md：项目说明与双架构部署说明。
 - pp-metadata.json：镜像、版本和架构元数据。
 - docker-compose.yml：基础容器启动示例。
+
