@@ -47,7 +47,6 @@ TOS 将容器 HTTP 8080 映射为 10193；Web 管理面板和 OpenAI 兼容 API 
 - 上游：https://gomodel.enterpilot.io/
 - 镜像：https://hub.docker.com/r/enterpilot/gomodel
 
-
 ## 仓库文件
 
 - README.md：项目说明与双架构部署说明。
