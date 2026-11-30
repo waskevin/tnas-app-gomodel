@@ -8,6 +8,6 @@
     "linux/amd64",
     "linux/arm64"
   ],
-  "description": "GoModel container application prepared for TerraMaster TOS",
+  "description": "GoModel OpenAI-compatible AI gateway with dashboard, model routing and persistent /app/data storage.",
   "submission_status": "not_submitted"
 }

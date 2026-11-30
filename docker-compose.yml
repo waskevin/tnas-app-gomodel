@@ -2,5 +2,12 @@ services:
   gomodel:
     image: enterpilot/gomodel:0
     restart: unless-stopped
+    ports:
+      - "10193:8080"
     environment:
       TZ: Asia/Shanghai
+    volumes:
+      - gomodel_data:/app/data
+
+volumes:
+  gomodel_data:
